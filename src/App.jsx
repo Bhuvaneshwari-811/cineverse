@@ -23,7 +23,6 @@ function Home() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load popular movies when the page opens
   useEffect(() => {
     loadPopularMovies()
   }, [])
@@ -43,29 +42,26 @@ function Home() {
       setError('')
 
       const results = await getPopularMovies()
-
       setMovies(formatMovies(results))
       setSortType('default')
     } catch (err) {
-      console.error('Popular movies error:', err)
+      console.error(err)
       setError('Unable to load movies. Please check your API key and internet connection.')
     } finally {
       setLoading(false)
     }
   }
 
-  // Search movies using TMDB API
   const handleSearch = async (searchTerm) => {
     try {
       setLoading(true)
       setError('')
 
       const results = await searchMovies(searchTerm)
-
       setMovies(formatMovies(results))
       setSortType('default')
     } catch (err) {
-      console.error('Search error:', err)
+      console.error(err)
       setError('Movie search failed. Please try again.')
       setMovies([])
     } finally {
@@ -76,17 +72,12 @@ function Home() {
   const sortedMovies = [...movies]
 
   if (sortType === 'high') {
-    sortedMovies.sort(
-      (a, b) => b.vote_average - a.vote_average
-    )
+    sortedMovies.sort((a, b) => b.vote_average - a.vote_average)
   } else if (sortType === 'low') {
-    sortedMovies.sort(
-      (a, b) => a.vote_average - b.vote_average
-    )
+    sortedMovies.sort((a, b) => a.vote_average - b.vote_average)
   } else if (sortType === 'latest') {
     sortedMovies.sort(
-      (a, b) =>
-        new Date(b.release_date) - new Date(a.release_date)
+      (a, b) => new Date(b.release_date) - new Date(a.release_date)
     )
   }
 
@@ -140,6 +131,7 @@ function App() {
 
         <div>
           <Link to="/">Home</Link>
+          {' '}
           <Link to="/watchlist">My Watchlist ❤️</Link>
         </div>
       </nav>

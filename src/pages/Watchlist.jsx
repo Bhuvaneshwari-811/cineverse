@@ -2,7 +2,11 @@
 import { useWatchlist } from '../context/WatchlistContext'
 
 function Watchlist() {
-  const { watchlist, removeFromWatchlist } = useWatchlist()
+  const {
+    watchlist,
+    removeFromWatchlist,
+    updateMovieStatus,
+  } = useWatchlist()
 
   return (
     <section className="movies">
@@ -25,9 +29,37 @@ function Watchlist() {
 
               <div className="movie-info">
                 <h3>{movie.title}</h3>
-                <p>⭐ {movie.vote_average?.toFixed(1) || 'N/A'}</p>
 
-                <button onClick={() => removeFromWatchlist(movie.id)}>
+                <p>
+                  ⭐ {movie.vote_average?.toFixed(1) || 'N/A'}
+                </p>
+
+                <p>
+                  Status: {movie.status || 'Want to Watch'}
+                </p>
+
+                <select
+                  value={movie.status || 'Want to Watch'}
+                  onChange={(e) =>
+                    updateMovieStatus(movie.id, e.target.value)
+                  }
+                >
+                  <option value="Want to Watch">
+                    Want to Watch
+                  </option>
+
+                  <option value="Watching">
+                    Watching
+                  </option>
+
+                  <option value="Watched">
+                    Watched
+                  </option>
+                </select>
+
+                <button
+                  onClick={() => removeFromWatchlist(movie.id)}
+                >
                   Remove
                 </button>
               </div>
